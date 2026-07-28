@@ -1,0 +1,70 @@
+/* Clanforge Kingdoms design tokens - dark translucent slate, bronze trim, parchment accents. */
+:root {
+  --c-slate-900: #0d1219;
+  --c-slate-800: #141c26;
+  --c-slate-700: #1c2734;
+  --c-slate-600: #26343f;
+  --c-slate-500: #33444f;
+  --c-panel: rgba(20, 28, 38, 0.94);
+  --c-panel-soft: rgba(28, 39, 52, 0.9);
+  --c-panel-raised: rgba(38, 52, 63, 0.95);
+  --c-bronze: #c9913f;
+  --c-bronze-dark: #8f6524;
+  --c-bronze-light: #e5b869;
+  --c-parchment: #e8dcbd;
+  --c-text: #eef3f7;
+  --c-text-dim: #a8b8c4;
+  --c-text-faint: #7c8c99;
+  --c-gold: #f0c650;
+  --c-aether: #59e0ea;
+  --c-crest: #ffd45a;
+  --c-good: #5ce07a;
+  --c-warn: #e8c14c;
+  --c-bad: #e0503c;
+  --c-magic: #b98bff;
+  --c-ember: #ff8a2a;
+
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 0 rgba(255, 255, 255, 0.05) inset;
+  --shadow-button: 0 3px 0 var(--c-bronze-dark), 0 6px 14px rgba(0, 0, 0, 0.35);
+
+  --font-ui: 'Trebuchet MS', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+  --font-display: 'Trebuchet MS', 'Segoe UI', Roboto, system-ui, sans-serif;
+
+  /* Scaled by the accessibility font-size setting. */
+  --font-scale: 1;
+  --fs-xs: calc(11px * var(--font-scale));
+  --fs-sm: calc(13px * var(--font-scale));
+  --fs-md: calc(15px * var(--font-scale));
+  --fs-lg: calc(19px * var(--font-scale));
+  --fs-xl: calc(26px * var(--font-scale));
+  --fs-xxl: calc(38px * var(--font-scale));
+
+  /* Minimum comfortable touch target. Never go below this for interactive elements. */
+  --touch: 46px;
+  --touch-lg: 56px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap: 12px;
+  --gap-lg: 18px;
+
+  --z-world: 1;
+  --z-floating: 20;
+  --z-hud: 30;
+  --z-panel: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-tutorial: 70;
+  --z-loading: 80;
+  --z-error: 90;
+}

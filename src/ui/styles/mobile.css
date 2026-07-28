@@ -1,0 +1,113 @@
+/*
+ * Responsive rules.
+ *
+ * Layout is phone-first: everything above assumes a small screen and a finger. These queries add
+ * breathing room on tablets and desktops, and tighten the HUD when vertical space is scarce.
+ */
+
+/* ------------------------------------------------- phones, portrait and small landscape */
+@media (max-width: 520px) {
+  :root {
+    --fs-xxl: calc(30px * var(--font-scale));
+    --fs-xl: calc(22px * var(--font-scale));
+  }
+
+  .resource-chip { min-width: 92px; padding-right: 9px; }
+  .resource-chip .cap { display: none; }
+  .kingdom-meta span { display: none; }
+  .action-button { min-width: 52px; min-height: 52px; }
+  .action-button span.label { font-size: 10px; }
+  .quest-chip { max-width: 200px; }
+  .panel-side {
+    right: calc(var(--safe-right) + 8px);
+    left: calc(var(--safe-left) + 8px);
+    top: auto;
+    bottom: calc(var(--safe-bottom) + 78px);
+    width: auto;
+    max-height: 52vh;
+  }
+  .card-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  .battle-top { gap: var(--gap-sm); padding: 6px 10px; }
+  .battle-stat { min-width: 46px; }
+  .battle-stat .value { font-size: var(--fs-md); }
+  .destruction-track { width: 68px; }
+  .troop-button { width: 58px; min-height: 62px; }
+  .battle-actions .btn { min-width: 80px; padding: 8px 10px; }
+}
+
+/* Short landscape phones: pull the HUD in so the playfield stays visible. */
+@media (max-height: 460px) {
+  .quest-chip { display: none; }
+  .hud-top { top: calc(var(--safe-top) + 4px); }
+  .hud-bottom { bottom: calc(var(--safe-bottom) + 4px); }
+  .action-button { min-width: 48px; min-height: 48px; }
+  .camera-controls { grid-template-columns: repeat(4, var(--touch)); }
+  .panel-sheet { max-height: 78vh; }
+  .deploy-hint { bottom: calc(var(--safe-bottom) + 82px); }
+  .tutorial-card { bottom: calc(var(--safe-bottom) + 82px); width: min(360px, calc(100vw - 24px)); }
+}
+
+/* ------------------------------------------------------------------ tablets */
+@media (min-width: 760px) {
+  .panel-sheet {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(680px, calc(100vw - 32px));
+    max-height: 66vh;
+  }
+  .card-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .troop-bar { justify-content: center; }
+  .resource-chip { min-width: 124px; }
+}
+
+/* ------------------------------------------------------------------ desktop */
+@media (min-width: 1180px) {
+  .panel-sheet { width: min(820px, calc(100vw - 48px)); }
+  .action-button { min-width: 62px; min-height: 62px; }
+  .battle-bottom { padding: 0 6%; }
+}
+
+/* Coarse pointers get bigger hit areas and no hover-only affordances. */
+@media (pointer: coarse) {
+  .btn,
+  .tab,
+  .mini-btn,
+  .camera-button,
+  .panel-close { min-height: var(--touch); }
+  .queue-item { width: 56px; height: 56px; }
+  .card { min-height: 124px; }
+  .setting-row input[type='range'] { flex-basis: 42%; }
+}
+
+/* Portrait gameplay hint. Menus work fine in portrait; battles want landscape. */
+@media (orientation: portrait) and (max-width: 620px) {
+  .orientation-notice.armed { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Explicit reduced-motion setting mirrors the media query. */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Colour-blind assist: add shapes and stronger borders to state colours. */
+.cb-assist .difficulty.easy::before { content: '\25CF  '; }
+.cb-assist .difficulty.balanced::before { content: '\25B2  '; }
+.cb-assist .difficulty.hard::before { content: '\25A0  '; }
+.cb-assist .cost.short::after { content: ' !'; font-weight: 900; }
+.cb-assist .toast.good::before { content: '\2713  '; }
+.cb-assist .toast.bad::before { content: '\2715  '; }

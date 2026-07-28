@@ -1,0 +1,58 @@
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sheet-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.94); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(229, 184, 105, 0.75); }
+  50% { box-shadow: 0 0 0 10px rgba(229, 184, 105, 0); }
+}
+
+@keyframes crest-pop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-25deg); }
+  60% { opacity: 1; transform: scale(1.25) rotate(6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -160% 0; }
+  100% { background-position: 260% 0; }
+}
+
+.panel-sheet { animation: sheet-up 0.22s ease-out; }
+.panel-side { animation: slide-up 0.2s ease-out; }
+.panel-modal { animation: modal-in 0.22s ease-out; }
+.scrim { animation: fade-in 0.18s ease-out; }
+.toast { animation: toast-in 0.2s ease-out; }
+.fullscreen-layer { animation: fade-in 0.28s ease-out; }
+.tutorial-card { animation: slide-up 0.24s ease-out; }
+.results-crests .crest.earned { animation: crest-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+.results-crests .crest:nth-child(1) { animation-delay: 0.1s; }
+.results-crests .crest:nth-child(2) { animation-delay: 0.35s; }
+.results-crests .crest:nth-child(3) { animation-delay: 0.6s; }
+
+.shimmer {
+  background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}

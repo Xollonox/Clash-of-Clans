@@ -1,0 +1,32 @@
+{
+  "name": "clanforge-kingdoms",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Clanforge Kingdoms - an original low-poly 3D fantasy village-building and raiding strategy game built with Three.js.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:fast": "vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:browser": "playwright test",
+    "test:browser:install": "playwright install --with-deps chromium",
+    "screenshots": "playwright test tests/browser/screenshots.spec.ts",
+    "test:all": "npm run typecheck && npm run test && npm run test:browser"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.19.3",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.0",
+    "@types/node": "^22.20.1",
+    "@types/three": "^0.185.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.5",
+    "vitest": "^4.1.10"
+  }
+}
